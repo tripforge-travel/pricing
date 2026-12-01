@@ -1,27 +1,21 @@
 # pricing: perf environment (namespace tripforge-shopping).
 image:
   repository: __ECR_REGISTRY__/tripforge/pricing
-  tag: 0.1.0-0000000
-
+  tag: 0.1.0-c24cc8a
 replicas: 2
-
 resources:
   requests:
     cpu: 500m
     memory: 512Mi
   limits:
     memory: 768Mi
-
 pdb:
   enabled: true
   minAvailable: 1
-
 env:
   REDIS_HOST: __ELASTICACHE_ENDPOINT__
-
 secrets:
-  - { env: REDIS_PASSWORD, key: tripforge/perf/pricing/redis, property: password }
-
+  - {env: REDIS_PASSWORD, key: tripforge/perf/pricing/redis, property: password}
 # Calls into pricing (search, booking): a failed or slow attempt is tried again on another pod.
 mesh:
   enabled: true
