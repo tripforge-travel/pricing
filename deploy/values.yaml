@@ -1,0 +1,27 @@
+# pricing: common values for the tripforge-service chart.
+service:
+  name: pricing
+  team: shopping
+  port: 8080
+
+chart:
+  version: 0.1.0
+
+env:
+  REDIS_PORT: "6379"
+  CURRENCY_URL: http://currency.tripforge-shopping.svc.cluster.local:8080
+  LOYALTY_URL: http://loyalty.tripforge-customer.svc.cluster.local:8080
+
+# Spring configuration (mounted as /config/application.yaml, on top of the jar's application.yaml).
+config:
+  spring:
+    data:
+      redis:
+        ssl:
+          enabled: true       # ElastiCache in-transit encryption
+    cache:
+      redis:
+        time-to-live: 10m
+  pricing:
+    currency: USD
+    quote-ttl: 30m

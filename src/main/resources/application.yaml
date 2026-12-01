@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: pricing
+  mvc:
+    problemdetails:
+      enabled: true
+  jackson:
+    mapper:
+      accept-case-insensitive-enums: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      # ElastiCache needs TLS: deploy/values.yaml turns it on.
+      ssl:
+        enabled: false
+  # Price cache: exchange rates and loyalty tiers.
+  cache:
+    type: redis
+    cache-names: rates,tiers
+    redis:
+      time-to-live: 10m
+      key-prefix: "pricing:cache:"
+
+clients:
+  currency-url: ${CURRENCY_URL:http://localhost:8086}
+  loyalty-url: ${LOYALTY_URL:http://localhost:8087}
+
+pricing:
+  currency: USD
+  quote-ttl: 30m
+  rules:
+    FLIGHT:
+      tax-rate: 0.12
+      fee: 15.00
+    HOTEL:
+      tax-rate: 0.14
+      fee: 5.00
+    CAR:
+      tax-rate: 0.10
+      fee: 10.00
+  # Loyalty owns the tiers: names and discounts mirror loyalty's loyalty.tiers (discount-percent / 100).
+  tier-discounts:
+    BLUE: 0
+    SILVER: 0.02
+    GOLD: 0.05
+    PLATINUM: 0.10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        http.client.requests: true
