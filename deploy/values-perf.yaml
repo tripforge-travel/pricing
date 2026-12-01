@@ -13,7 +13,7 @@ pdb:
   enabled: true
   minAvailable: 1
 env:
-  REDIS_HOST: __ELASTICACHE_ENDPOINT__
+  REDIS_HOST: master.tripforge-perf.ygmbw5.use2.cache.amazonaws.com
 secrets:
   - {env: REDIS_PASSWORD, key: tripforge/perf/pricing/redis, property: password}
 # Calls into pricing (search, booking): a failed or slow attempt is tried again on another pod.
