@@ -1,7 +1,7 @@
 # pricing: perf environment (namespace tripforge-shopping).
 image:
   repository: __ECR_REGISTRY__/tripforge/pricing
-  tag: 0.1.0-edc8c45
+  tag: 0.1.0-ad46ddb
 replicas: 2
 resources:
   requests:
